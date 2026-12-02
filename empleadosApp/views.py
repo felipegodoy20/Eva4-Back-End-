@@ -1,8 +1,11 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required, permission_required
+from django.views.decorators.http import require_POST
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 from rest_framework import status
 from .models import Empleado
+from .forms import EmpleadoForm
 from .serializers import EmpleadoSerializer
 from .permissions import PermisosEmpleado
 # Create your views here.
@@ -10,6 +13,42 @@ from .permissions import PermisosEmpleado
 def index(request):
     return render(request, 'empleadosApp/index.html')
 
+@login_required
+@permission_required('empleadosApp.view_empleado', raise_exception=True)
+def listar_empleados(request):
+    empleados = Empleado.objects.all()
+    return render(request, 'empleadosApp/empleado_list.html', {'empleados': empleados})
+
+
+@login_required
+@permission_required('empleadosApp.add_empleado', raise_exception=True)
+def agregar_empleado(request):
+    form = EmpleadoForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        return redirect('trabajadores:empleados')
+    return render(request, 'empleadosApp/empleado_form.html',
+                  {'form': form, 'titulo': 'Agregar Trabajador'})
+
+
+@login_required
+@permission_required('empleadosApp.change_empleado', raise_exception=True)
+def editar_empleado(request, id):
+    empleado = get_object_or_404(Empleado, id=id)
+    form = EmpleadoForm(request.POST or None, instance=empleado)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        return redirect('trabajadores:empleados')
+    return render(request, 'empleadosApp/empleado_form.html',
+                  {'form': form, 'titulo': 'Editar Trabajador'})
+
+
+@login_required
+@permission_required('empleadosApp.delete_empleado', raise_exception=True)
+@require_POST
+def eliminar_empleado(request, id):
+    get_object_or_404(Empleado, id=id).delete()
+    return redirect('trabajadores:empleados')
 
 @api_view(['GET', 'POST'])
 @permission_classes([PermisosEmpleado])

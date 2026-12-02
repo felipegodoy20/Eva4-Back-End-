@@ -147,3 +147,7 @@ REST_FRAMEWORK = {
         'rest_framework.authentication.SessionAuthentication',
     ),
 }
+
+LOGIN_URL = '/api-auth/login/'
+LOGIN_REDIRECT_URL = '/web/'
+LOGOUT_REDIRECT_URL = '/web/'

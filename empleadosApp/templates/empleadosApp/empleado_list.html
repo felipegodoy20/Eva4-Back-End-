@@ -1,0 +1,38 @@
+{% extends 'empleadosApp/base.html' %}
+
+{% block title %}Empleados{% endblock %}
+
+{% block content %}
+<div class="alert alert-dark display-6 text-center">Listado Trabajadores</div>
+
+{% if empleados %}
+<table class="table">
+  <thead>
+    <tr><th>Id</th><th>Nombre</th><th>Email</th><th>Fono</th><th>Opciones</th></tr>
+  </thead>
+  <tbody>
+    {% for emp in empleados %}
+    <tr>
+      <td>{{ emp.id }}</td>
+      <td>{{ emp.nombre }}</td>
+      <td>{{ emp.email }}</td>
+      <td>{{ emp.telefono }}</td>
+      <td class="d-flex gap-1">
+        {% if perms.empleadosApp.change_empleado %}
+        <a href="{% url 'trabajadores:editar' emp.id %}" class="btn btn-success btn-sm"><i class="bi bi-pencil"></i></a>
+        {% endif %}
+        {% if perms.empleadosApp.delete_empleado %}
+        <form method="post" action="{% url 'trabajadores:eliminar' emp.id %}">
+          {% csrf_token %}
+          <button class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">No hay Empleados</div>
+{% endif %}
+{% endblock %}
