@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # Nombre Felipe Godoy Ponce
+=======
+# Nombre: Felipe Godoy Ponce
+>>>>>>> a47a35fdaa7df412167c78d08b95dada61db71a9
 # Evaluación 4 Back End - Sección:N4-P1-C1 - API RESTful con Django REST Framework y JWT
 
 API para gestionar la entidad **Empleado**, con admin en español, autenticación JWT,
