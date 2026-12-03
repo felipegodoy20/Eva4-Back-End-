@@ -1,3 +1,4 @@
+# Nombre Felipe Godoy Ponce
 # Evaluación 4 Back End - Sección:N4-P1-C1 - API RESTful con Django REST Framework y JWT
 
 API para gestionar la entidad **Empleado**, con admin en español, autenticación JWT,
@@ -5,8 +6,8 @@ permisos por grupo, un CRUD con templates de Django y un front end HTML que cons
 
 ## Instalación
 ```bash
-git clone https://github.com/TU-USUARIO/TU-REPO.git
-cd TU-REPO
+git clone https://github.com/felipegodoy20/Eva4-Back-End-.git
+cd Eva4-Back-End-
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS / Linux:      source .venv/bin/activate
