@@ -4,14 +4,20 @@ from django.views.decorators.http import require_POST
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
 from .models import Empleado
 from .forms import EmpleadoForm
 from .serializers import EmpleadoSerializer
 from .permissions import PermisosEmpleado
 # Create your views here.
 
+# Front end con JWT 
+
 def index(request):
     return render(request, 'empleadosApp/index.html')
+
+
+# CRUD con templates de Django 
 
 @login_required
 @permission_required('empleadosApp.view_empleado', raise_exception=True)
@@ -50,8 +56,11 @@ def eliminar_empleado(request, id):
     get_object_or_404(Empleado, id=id).delete()
     return redirect('trabajadores:empleados')
 
+
+# API REST (JWT) 
+
 @api_view(['GET', 'POST'])
-@permission_classes([PermisosEmpleado])
+@permission_classes([IsAuthenticated, PermisosEmpleado])
 def lista_empleados(request):
     if request.method == 'GET':
         empleados = Empleado.objects.all()
@@ -66,7 +75,7 @@ def lista_empleados(request):
 
 
 @api_view(['GET', 'PUT', 'PATCH', 'DELETE'])
-@permission_classes([PermisosEmpleado])
+@permission_classes([IsAuthenticated, PermisosEmpleado])
 def detalle_empleado(request, pk):
     try:
         empleado = Empleado.objects.get(pk=pk)
